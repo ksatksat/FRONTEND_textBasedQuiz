@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--Quiz.html-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text-Based Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background: #f5f5f5;
+        }
+
+        button {
+            padding: 0.5em 1em;
+            font-size: 1em;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        #result {
+            margin-top: 1em;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <button id="startBtn">Start Quiz</button>
+    <div id="result"></div>
+
+    <script>
+        //This snippet defines a simple data structure 
+        // in JavaScript to drive a multiple‐choice quiz.
+        //questions is an array ([...]) holding one object per quiz question.
+        //You can add or remove questions by pushing 
+        // more objects into(or splicing out of) this array.
+        //analogue with C# - question is a list of classes QandA
+        //this class holds properties: string Question; string[] Answers; int Correct;
+        const questions = [
+            {
+                question: "What is the capital of France?",
+                choices: ["Berlin", "Madrid", "Paris", "Rome"],
+                answer: 2 // index of "Paris"
+            },
+            {
+                question: "Which planet is known as the Red Planet?",
+                choices: ["Earth", "Mars", "Jupiter", "Saturn"],
+                answer: 1 // index of "Mars"
+            },
+            {
+                question: "What is 3 × 5?",
+                choices: ["8", "15", "10", "12"],
+                answer: 1 // index of "15"
+            },
+            {
+                question: "Who is the best?",
+                choices: ["I am", "You are", "We are", "Nobody"],
+                answer: 2 // index of "We are"
+            }
+            // add more questions as needed
+        ];
+        function runQuiz() {
+            let score = 0;
+            for (let i = 0; i < questions.length; i++) {
+                const q = questions[i];
+                const promptText = q.question + " (example: 1-4)" + "\n" +
+                    q.choices.map((choice, idx) => `${idx + 1}) ${choice}`).join("\n");
+                const userInput = prompt(promptText);
+                const userChoice = parseInt(userInput, 10) - 1;
+                if (userChoice === q.answer) {
+                    score++;
+                }
+            }
+            document.getElementById('result').textContent = `You scored ${score} out of ${questions.length}.`;
+        }
+        document.getElementById('startBtn').addEventListener('click', runQuiz);
+    </script>
+</body>
+</html>
+<!--
+1 - Что такое переменная в JS ?
+2 - Что такое массив в JS ?
+3 - Что такое функция в JS ?
+4 - Что такое if-else в JS ?
+5 - Что такое циклы в JS ?
+-->
